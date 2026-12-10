@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("JobTrack.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5c215a31d842e70d8beca515281b6b644550495f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d6455cdcf0539b3ec3970bfbc247fdab6196b9dd")]
 [assembly: System.Reflection.AssemblyProductAttribute("JobTrack.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("JobTrack.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
