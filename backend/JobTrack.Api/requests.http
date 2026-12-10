@@ -1,0 +1,12 @@
+# POST http://localhost:5103/api/jobs
+# Content-Type: application/json
+
+# {
+#   "title": "Software Engineer",
+#   "company": "Xero",
+#   "status": "Applied",
+#   "dateApplied": "2026-12-11",
+#   "notes": "Found on Seek"
+# }
+
+GET http://localhost:5103/api/jobs
