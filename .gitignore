@@ -1,6 +1,10 @@
-# .NET build files
+# .NET
 **/bin/
 **/obj/
 
-# SQLite database
+# SQLite
 *.db
+
+# Node
+node_modules/
+dist/
