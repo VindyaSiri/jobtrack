@@ -1,0 +1,10 @@
+# .NET
+**/bin/
+**/obj/
+
+# SQLite
+*.db
+
+# Node
+node_modules/
+dist/
