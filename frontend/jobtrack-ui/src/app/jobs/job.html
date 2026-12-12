@@ -10,7 +10,7 @@
   </thead>
 
   <tbody>
-    <tr *ngFor="let job of jobs">
+    <tr *ngFor="let job of jobs()">
       <td>{{ job.title }}</td>
       <td>{{ job.company }}</td>
       <td>{{ job.status }}</td>

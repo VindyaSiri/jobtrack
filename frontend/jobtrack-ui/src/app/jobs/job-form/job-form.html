@@ -1,0 +1,56 @@
+<h2>Add Job</h2>
+
+<form (ngSubmit)="saveJob()">
+
+  <label>
+    Job Title:
+    <input [(ngModel)]="job.title" name="title">
+  </label>
+
+  <br>
+
+  <label>
+    Company:
+    <input [(ngModel)]="job.company" name="company">
+  </label>
+
+  <br>
+
+  <label>
+    Status:
+    <input [(ngModel)]="job.status" name="status">
+  </label>
+
+  <br>
+
+  <label>
+    Date Applied:
+    <input type="date" [(ngModel)]="job.dateApplied" name="dateApplied">
+  </label>
+
+  <br>
+
+  <label>
+    Notes:
+    <textarea [(ngModel)]="job.notes" name="notes"></textarea>
+  </label>
+
+  <br>
+
+  <label>
+    CV Link:
+    <input [(ngModel)]="job.cvLink" name="cvLink">
+  </label>
+
+  <br>
+
+  <label>
+    Job Ad Link:
+    <input [(ngModel)]="job.jobAdLink" name="jobAdLink">
+  </label>
+
+  <br>
+
+  <button type="submit">Save Job</button>
+
+</form>

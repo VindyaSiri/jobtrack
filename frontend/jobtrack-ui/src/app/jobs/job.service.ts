@@ -13,4 +13,8 @@ export class JobService {
   getJobs() {
     return this.http.get(this.apiUrl);
   }
+
+   createJob(job: any) {
+    return this.http.post(this.apiUrl, job);
+  }
 }

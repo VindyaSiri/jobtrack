@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
-import { JobService } from './job.service';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { JobService } from './job.service';
 
 @Component({
   selector: 'app-job',
@@ -10,14 +10,14 @@ import { CommonModule } from '@angular/common';
 })
 export class Job implements OnInit {
 
-  jobs: any[] = [];
+  jobs = signal<any[]>([]);
 
   constructor(private jobService: JobService) {}
 
   ngOnInit(): void {
     this.jobService.getJobs().subscribe(data => {
       console.log('Jobs from API:', data);
-      this.jobs = data as any[];
+      this.jobs.set(data as any[]);
     });
   }
 }
