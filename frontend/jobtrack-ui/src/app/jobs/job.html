@@ -1,0 +1,19 @@
+<h2>Job Applications</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Company</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let job of jobs">
+      <td>{{ job.title }}</td>
+      <td>{{ job.company }}</td>
+      <td>{{ job.status }}</td>
+    </tr>
+  </tbody>
+</table>

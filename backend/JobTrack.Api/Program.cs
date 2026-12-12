@@ -2,6 +2,17 @@ using JobTrack.Application;
 using JobTrack.Infrastructure;
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngular",
+        policy =>
+        {
+            policy.WithOrigins("http://localhost:4200")
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        });
+});
+
 // Add services to the container.
 builder.Services.AddInfrastructure();
 builder.Services.AddOpenApi();
@@ -16,6 +27,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.UseCors("AllowAngular");
 app.UseHttpsRedirection();
 
 var summaries = new[]

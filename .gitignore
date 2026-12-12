@@ -1,9 +1,11 @@
-# .NET
-**/bin/
-**/obj/
-
 # SQLite
 *.db
+*.db-shm
+*.db-wal
+
+# .NET build files
+**/bin/
+**/obj/
 
 # Node
 node_modules/
