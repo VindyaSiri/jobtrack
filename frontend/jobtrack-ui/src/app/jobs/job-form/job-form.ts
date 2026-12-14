@@ -1,6 +1,7 @@
 import { FormsModule } from '@angular/forms';
 import { JobService } from '../job.service';
 import { Component, Output, EventEmitter } from '@angular/core';
+import { CreateJobRequest } from '../../dtos/create-job-request';
 
 @Component({
   selector: 'app-job-form',
@@ -9,17 +10,16 @@ import { Component, Output, EventEmitter } from '@angular/core';
   styleUrl: './job-form.css',
 })
 export class JobForm {
-
   @Output() jobAdded = new EventEmitter<void>();
 
-  job = {
+  job: CreateJobRequest = {
     title: '',
     company: '',
     status: '',
     dateApplied: '',
     notes: '',
     cvLink: '',
-    jobAdLink: ''
+    jobAdLink: '',
   };
 
   constructor(private jobService: JobService) {}
@@ -27,7 +27,6 @@ export class JobForm {
   saveJob() {
     this.jobService.createJob(this.job).subscribe(() => {
       console.log('Job saved');
-      this.jobAdded.emit();
     });
   }
 }
