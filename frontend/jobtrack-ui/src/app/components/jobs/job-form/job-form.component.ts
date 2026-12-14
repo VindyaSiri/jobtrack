@@ -1,7 +1,7 @@
 import { FormsModule } from '@angular/forms';
-import { JobService } from '../../services/job.service';
+import { JobService } from '../../../services/job.service';
 import { Component, Output, EventEmitter } from '@angular/core';
-import { CreateJobRequest } from '../../dtos/create-job-request';
+import { CreateJobRequest } from '../../../dtos/create-job-request';
 
 @Component({
   selector: 'app-job-form',

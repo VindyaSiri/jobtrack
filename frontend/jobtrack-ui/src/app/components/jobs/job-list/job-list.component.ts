@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { JobService } from '../../services/job.service';
+import { JobService } from '../../../services/job.service';
 
 @Component({
   selector: 'app-job-list',
