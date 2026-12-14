@@ -6,10 +6,10 @@ import { CreateJobRequest } from '../../dtos/create-job-request';
 @Component({
   selector: 'app-job-form',
   imports: [FormsModule],
-  templateUrl: './job-form.html',
-  styleUrl: './job-form.css',
+  templateUrl: './job-form.component.html',
+  styleUrl: './job-form.component.css',
 })
-export class JobForm {
+export class JobFormComponent {
   @Output() jobAdded = new EventEmitter<void>();
 
   job: CreateJobRequest = {
