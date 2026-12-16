@@ -30,4 +30,12 @@ public class JobsController : ControllerBase
 
         return Ok(createdJob);
     }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteJob(Guid id)
+    {
+        await _jobService.DeleteJobAsync(id);
+
+        return NoContent();
+    }
 }

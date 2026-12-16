@@ -27,4 +27,18 @@ public class JobRepository : IJobRepository
     {
         return await _context.Jobs.ToListAsync();
     }
+
+    public async Task DeleteJobAsync(Guid id)
+    {
+        var job = await _context.Jobs.FindAsync(id);
+
+        if (job is null)
+        {
+            return;
+        }
+
+        _context.Jobs.Remove(job);
+
+        await _context.SaveChangesAsync();
+    }
 }

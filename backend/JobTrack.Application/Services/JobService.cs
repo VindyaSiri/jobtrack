@@ -21,4 +21,9 @@ public class JobService : IJobService
     {
         return await _repository.AddAsync(job);
     }
+
+    public async Task DeleteJobAsync(Guid id)
+{
+    await _repository.DeleteJobAsync(id);
+}
 }
