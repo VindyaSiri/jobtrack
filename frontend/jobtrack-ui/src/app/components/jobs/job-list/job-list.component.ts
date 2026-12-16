@@ -16,4 +16,15 @@ export class JobListComponent implements OnInit {
   ngOnInit(): void {
     this.jobService.getJobs().subscribe();
   }
+
+  deleteJob(jobId: number) {
+    this.jobService.deleteJob(jobId).subscribe({
+      next: () => {
+        console.log('Job deleted successfully');
+      },
+      error: (error) => {
+        console.error('Unable to delete job. Please try again. ', error);
+      },
+    });
+  }
 }

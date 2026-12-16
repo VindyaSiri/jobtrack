@@ -6,6 +6,7 @@
       <th>Title</th>
       <th>Company</th>
       <th>Status</th>
+      <th>Actions</th>
     </tr>
   </thead>
 
@@ -14,6 +15,9 @@
       <td>{{ job.title }}</td>
       <td>{{ job.company }}</td>
       <td>{{ job.status }}</td>
+      <td>
+        <button (click)="deleteJob(job.id)">Delete</button>
+      </td>
     </tr>
   </tbody>
 </table>
