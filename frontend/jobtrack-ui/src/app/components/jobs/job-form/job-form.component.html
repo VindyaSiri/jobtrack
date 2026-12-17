@@ -1,25 +1,45 @@
 <h2>{{ selectedJob() ? 'Edit Job' : 'Add Job' }}</h2>
 
-<form (ngSubmit)="saveJob()">
+@if (errorMessage()) {
+  <div class="error-message">
+    {{ errorMessage() }}
+  </div>
+}
+
+<form #jobForm="ngForm" (ngSubmit)="saveJob()">
   <label>
     Job Title:
-    <input [(ngModel)]="job().title" name="title" />
+    <input [(ngModel)]="job().title" name="title" required #title="ngModel" />
   </label>
+  @if (title.invalid && title.touched) {
+    <div class="validation-error">Job Title is required.</div>
+  }
 
   <br />
 
   <label>
     Company:
-    <input [(ngModel)]="job().company" name="company" />
+    <input [(ngModel)]="job().company" name="company" required #company="ngModel" />
   </label>
-
+  @if (company.invalid && company.touched) {
+    <div class="validation-error">Company name is required.</div>
+  }
   <br />
 
   <label>
     Status:
-    <input [(ngModel)]="job().status" name="status" />
+    <!-- <input [(ngModel)]="job().status" name="status" required #status="ngModel"/> -->
+    <select [(ngModel)]="job().status" name="status" required #status="ngModel">
+      <option value="">Select status</option>
+      <option value="Applied">Applied</option>
+      <option value="Interviewing">Interviewing</option>
+      <option value="Rejected">Rejected</option>
+      <option value="Expired">Expired</option>
+    </select>
   </label>
-
+  @if (status.invalid && status.touched) {
+    <div class="validation-error">Status is required.</div>
+  }
   <br />
 
   <label>
@@ -50,7 +70,11 @@
 
   <br />
 
-  <button type="submit">
-    {{ selectedJob() ? 'Update Job' : 'Save Job' }}
+  <button type="submit" [disabled]="jobForm.invalid || isSaving()">
+    @if (isSaving()) {
+      Saving...
+    } @else {
+      {{ selectedJob() ? 'Update Job' : 'Save Job' }}
+    }
   </button>
 </form>

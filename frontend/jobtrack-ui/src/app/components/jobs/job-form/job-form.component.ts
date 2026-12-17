@@ -12,7 +12,10 @@ import { UpdateJobRequest } from '../../../dtos/update-job-request';
 })
 export class JobFormComponent {
   private jobService = inject(JobService);
+
   selectedJob = this.jobService.selectedJob;
+  isSaving = signal(false);
+  errorMessage = signal('');
 
   job = signal<CreateJobRequest>({
     title: '',
@@ -45,6 +48,8 @@ export class JobFormComponent {
   }
 
   saveJob() {
+    this.isSaving.set(true);
+    this.errorMessage.set('');
     const selected = this.selectedJob();
 
     if (selected) {
@@ -58,13 +63,36 @@ export class JobFormComponent {
         jobAdLink: this.job().jobAdLink,
       };
 
-      this.jobService.updateJob(selected.id, updateRequest).subscribe(() => {
-        this.jobService.clearSelectedJob();
-        this.resetForm();
+      this.jobService.updateJob(selected.id, updateRequest).subscribe({
+        next: () => {
+          console.log('Job updated');
+
+          this.jobService.clearSelectedJob();
+          this.resetForm();
+        },
+
+        error: () => {
+          this.handleError('Unable to update job. Please try again.');
+        },
+
+        complete: () => {
+          this.isSaving.set(false);
+        },
       });
     } else {
-      this.jobService.createJob(this.job()).subscribe(() => {
-        this.resetForm();
+      this.jobService.createJob(this.job()).subscribe({
+        next: () => {
+          console.log('Job created');
+          this.resetForm();
+        },
+
+        error: () => {
+          this.handleError('Unable to save job. Please try again.');
+        },
+
+        complete: () => {
+          this.isSaving.set(false);
+        },
       });
     }
   }
@@ -79,5 +107,10 @@ export class JobFormComponent {
       cvLink: '',
       jobAdLink: '',
     });
+  }
+
+  private handleError(message: string) {
+    this.errorMessage.set(message);
+    this.isSaving.set(false);
   }
 }
