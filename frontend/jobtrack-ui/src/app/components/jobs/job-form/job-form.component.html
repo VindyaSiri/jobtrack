@@ -1,80 +1,76 @@
-<h2>{{ selectedJob() ? 'Edit Job' : 'Add Job' }}</h2>
+<div class="form-card">
+  <h2>{{ selectedJob() ? 'Edit Job' : 'Add Job' }}</h2>
 
-@if (errorMessage()) {
-  <div class="error-message">
-    {{ errorMessage() }}
-  </div>
-}
-
-<form #jobForm="ngForm" (ngSubmit)="saveJob()">
-  <label>
-    Job Title:
-    <input [(ngModel)]="job().title" name="title" required #title="ngModel" />
-  </label>
-  @if (title.invalid && title.touched) {
-    <div class="validation-error">Job Title is required.</div>
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
   }
 
-  <br />
+  <form #jobForm="ngForm" (ngSubmit)="saveJob()">
+    <div class="form-fields">
+      <label>
+        Job Title:
+        <input [(ngModel)]="job().title" name="title" required #title="ngModel" />
+      </label>
+      @if (title.invalid && title.touched) {
+        <div class="validation-error">Job Title is required.</div>
+      }
 
-  <label>
-    Company:
-    <input [(ngModel)]="job().company" name="company" required #company="ngModel" />
-  </label>
-  @if (company.invalid && company.touched) {
-    <div class="validation-error">Company name is required.</div>
-  }
-  <br />
+      <label>
+        Company:
+        <input [(ngModel)]="job().company" name="company" required #company="ngModel" />
+      </label>
+      @if (company.invalid && company.touched) {
+        <div class="validation-error">Company name is required.</div>
+      }
 
-  <label>
-    Status:
-    <!-- <input [(ngModel)]="job().status" name="status" required #status="ngModel"/> -->
-    <select [(ngModel)]="job().status" name="status" required #status="ngModel">
-      <option value="">Select status</option>
-      <option value="Applied">Applied</option>
-      <option value="Interviewing">Interviewing</option>
-      <option value="Rejected">Rejected</option>
-      <option value="Expired">Expired</option>
-    </select>
-  </label>
-  @if (status.invalid && status.touched) {
-    <div class="validation-error">Status is required.</div>
-  }
-  <br />
+      <label>
+        Status:
+        <!-- <input [(ngModel)]="job().status" name="status" required #status="ngModel"/> -->
+        <select [(ngModel)]="job().status" name="status" required #status="ngModel">
+          <option value="">Select status</option>
+          <option value="Applied">Applied</option>
+          <option value="Interviewing">Interviewing</option>
+          <option value="Rejected">Rejected</option>
+          <option value="Expired">Expired</option>
+        </select>
+      </label>
+      @if (status.invalid && status.touched) {
+        <div class="validation-error">Status is required.</div>
+      }
 
-  <label>
-    Date Applied:
-    <input type="date" [(ngModel)]="job().dateApplied" name="dateApplied" />
-  </label>
+      <label>
+        Date Applied:
+        <input type="date" [(ngModel)]="job().dateApplied" name="dateApplied" />
+      </label>
 
-  <br />
+      <label>
+        Notes:
+        <textarea [(ngModel)]="job().notes" name="notes"></textarea>
+      </label>
 
-  <label>
-    Notes:
-    <textarea [(ngModel)]="job().notes" name="notes"></textarea>
-  </label>
+      <label>
+        CV Link:
+        <input [(ngModel)]="job().cvLink" name="cvLink" />
+      </label>
 
-  <br />
-
-  <label>
-    CV Link:
-    <input [(ngModel)]="job().cvLink" name="cvLink" />
-  </label>
-
-  <br />
-
-  <label>
-    Job Ad Link:
-    <input [(ngModel)]="job().jobAdLink" name="jobAdLink" />
-  </label>
-
-  <br />
-
-  <button type="submit" [disabled]="jobForm.invalid || isSaving()">
-    @if (isSaving()) {
-      Saving...
-    } @else {
-      {{ selectedJob() ? 'Update Job' : 'Save Job' }}
-    }
-  </button>
-</form>
+      <label>
+        Job Ad Link:
+        <input [(ngModel)]="job().jobAdLink" name="jobAdLink" />
+      </label>
+    </div>
+    <div class="form-actions">
+      <button type="submit" [disabled]="jobForm.invalid || isSaving()">
+        @if (isSaving()) {
+          Saving...
+        } @else {
+          {{ selectedJob() ? 'Update Job' : 'Save Job' }}
+        }
+      </button>
+      @if (selectedJob()) {
+        <button type="button" (click)="cancelEdit()">Cancel</button>
+      }
+    </div>
+  </form>
+</div>

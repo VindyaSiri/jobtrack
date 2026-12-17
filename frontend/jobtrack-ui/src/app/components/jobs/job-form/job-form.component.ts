@@ -97,6 +97,11 @@ export class JobFormComponent {
     }
   }
 
+  cancelEdit() {
+    this.jobService.clearSelectedJob();
+    this.resetForm();
+  }
+
   resetForm() {
     this.job.set({
       title: '',
