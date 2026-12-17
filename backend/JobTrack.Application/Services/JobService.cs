@@ -1,3 +1,4 @@
+using JobTrack.Application.DTOs;
 using JobTrack.Application.Interfaces;
 using JobTrack.Domain.Entities;
 
@@ -23,7 +24,27 @@ public class JobService : IJobService
     }
 
     public async Task DeleteJobAsync(Guid id)
-{
-    await _repository.DeleteJobAsync(id);
-}
+    {
+        await _repository.DeleteJobAsync(id);
+    }
+
+    public async Task UpdateJobAsync(Guid id, UpdateJobRequest request)
+    {
+        var job = await _repository.GetByIdAsync(id);
+
+        if (job == null)
+        {
+            throw new Exception("Job not found");
+        }
+
+        job.Title = request.Title;
+        job.Company = request.Company;
+        job.Status = request.Status;
+        job.DateApplied = request.DateApplied;
+        job.Notes = request.Notes;
+        job.CvLink = request.CvLink;
+        job.JobAdLink = request.JobAdLink;
+
+        await _repository.UpdateJobAsync(job);
+    }
 }

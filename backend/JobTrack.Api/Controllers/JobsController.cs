@@ -1,3 +1,4 @@
+using JobTrack.Application.DTOs;
 using JobTrack.Application.Services;
 using JobTrack.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
@@ -38,4 +39,13 @@ public class JobsController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateJob(Guid id, UpdateJobRequest request)
+    {
+        await _jobService.UpdateJobAsync(id, request);
+
+        return NoContent();
+    }
+
 }

@@ -14,6 +14,12 @@ public class JobRepository : IJobRepository
         _context = context;
     }
 
+    public async Task<Job?> GetByIdAsync(Guid id)
+    {
+        return await _context.Jobs
+            .FirstOrDefaultAsync(job => job.Id == id);
+    }
+
     public async Task<Job> AddAsync(Job job)
     {
         _context.Jobs.Add(job);
@@ -39,6 +45,12 @@ public class JobRepository : IJobRepository
 
         _context.Jobs.Remove(job);
 
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task UpdateJobAsync(Job job)
+    {
+        _context.Jobs.Update(job);
         await _context.SaveChangesAsync();
     }
 }

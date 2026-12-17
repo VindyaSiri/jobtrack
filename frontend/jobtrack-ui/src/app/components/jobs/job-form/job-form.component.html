@@ -1,56 +1,56 @@
-<h2>Add Job</h2>
+<h2>{{ selectedJob() ? 'Edit Job' : 'Add Job' }}</h2>
 
 <form (ngSubmit)="saveJob()">
-
   <label>
     Job Title:
-    <input [(ngModel)]="job.title" name="title">
+    <input [(ngModel)]="job().title" name="title" />
   </label>
 
-  <br>
+  <br />
 
   <label>
     Company:
-    <input [(ngModel)]="job.company" name="company">
+    <input [(ngModel)]="job().company" name="company" />
   </label>
 
-  <br>
+  <br />
 
   <label>
     Status:
-    <input [(ngModel)]="job.status" name="status">
+    <input [(ngModel)]="job().status" name="status" />
   </label>
 
-  <br>
+  <br />
 
   <label>
     Date Applied:
-    <input type="date" [(ngModel)]="job.dateApplied" name="dateApplied">
+    <input type="date" [(ngModel)]="job().dateApplied" name="dateApplied" />
   </label>
 
-  <br>
+  <br />
 
   <label>
     Notes:
-    <textarea [(ngModel)]="job.notes" name="notes"></textarea>
+    <textarea [(ngModel)]="job().notes" name="notes"></textarea>
   </label>
 
-  <br>
+  <br />
 
   <label>
     CV Link:
-    <input [(ngModel)]="job.cvLink" name="cvLink">
+    <input [(ngModel)]="job().cvLink" name="cvLink" />
   </label>
 
-  <br>
+  <br />
 
   <label>
     Job Ad Link:
-    <input [(ngModel)]="job.jobAdLink" name="jobAdLink">
+    <input [(ngModel)]="job().jobAdLink" name="jobAdLink" />
   </label>
 
-  <br>
+  <br />
 
-  <button type="submit">Save Job</button>
-
+  <button type="submit">
+    {{ selectedJob() ? 'Update Job' : 'Save Job' }}
+  </button>
 </form>

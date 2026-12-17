@@ -6,7 +6,10 @@
       <th>Title</th>
       <th>Company</th>
       <th>Status</th>
-      <th>Actions</th>
+      <th>Date Applied</th>
+      <th>Notes</th>
+      <th>CV Link</th>
+      <th>Job Ad Link</th>
     </tr>
   </thead>
 
@@ -15,7 +18,12 @@
       <td>{{ job.title }}</td>
       <td>{{ job.company }}</td>
       <td>{{ job.status }}</td>
+      <td>{{ job.dateApplied }}</td>
+      <td>{{ job.notes }}</td>
+      <td>{{ job.cvLink }}</td>
+      <td>{{ job.jobAdLink }}</td>
       <td>
+        <button (click)="editJob(job)">Edit</button>
         <button (click)="deleteJob(job.id)">Delete</button>
       </td>
     </tr>
