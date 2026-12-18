@@ -1,35 +1,51 @@
 <div class="list-card">
   <h2>Job Applications</h2>
+  @if (jobs().length === 0) {
+    <div class="empty-state">
+      <h3>No job applications yet</h3>
+      <p>Start tracking your applications by adding your first job.</p>
+    </div>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Company</th>
+          <th>Status</th>
+          <th>Date Applied</th>
+          <th>Notes</th>
+          <th>CV Link</th>
+          <th>Job Ad Link</th>
+        </tr>
+      </thead>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Title</th>
-        <th>Company</th>
-        <th>Status</th>
-        <th>Date Applied</th>
-        <th>Notes</th>
-        <th>CV Link</th>
-        <th>Job Ad Link</th>
-      </tr>
-    </thead>
-
-    <tbody>
-      <tr *ngFor="let job of jobs()">
-        <td>{{ job.title }}</td>
-        <td>{{ job.company }}</td>
-        <td>{{ job.status }}</td>
-        <td>{{ job.dateApplied }}</td>
-        <td>{{ job.notes }}</td>
-        <td>{{ job.cvLink }}</td>
-        <td>{{ job.jobAdLink }}</td>
-        <td>
-          <div class="actions">
-            <button (click)="editJob(job)">Edit</button>
-            <button (click)="deleteJob(job.id)">Delete</button>
-          </div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+      <tbody>
+        <tr *ngFor="let job of jobs()">
+          <td>{{ job.title }}</td>
+          <td>{{ job.company }}</td>
+          <td>
+            <span
+              class="status-badge"
+              [class.applied]="job.status === 'Applied'"
+              [class.interviewing]="job.status === 'Interviewing'"
+              [class.rejected]="job.status === 'Rejected'"
+              [class.expired]="job.status === 'Expired'"
+            >
+              {{ job.status }}
+            </span>
+          </td>
+          <td>{{ job.dateApplied }}</td>
+          <td>{{ job.notes }}</td>
+          <td>{{ job.cvLink }}</td>
+          <td>{{ job.jobAdLink }}</td>
+          <td>
+            <div class="actions">
+              <button class="edit-button" (click)="editJob(job)">Edit</button>
+              <button class="delete-button" (click)="deleteJob(job.id)">Delete</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  }
 </div>
