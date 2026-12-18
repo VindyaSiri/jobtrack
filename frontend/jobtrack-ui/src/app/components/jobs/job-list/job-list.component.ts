@@ -1,11 +1,12 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, computed, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { JobService } from '../../../services/job.service';
 import { Job } from '../../../models/job';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-job-list',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './job-list.component.html',
   styleUrl: './job-list.component.css',
 })
@@ -14,6 +15,22 @@ export class JobListComponent implements OnInit {
 
   jobs = this.jobService.jobs;
   selectedJob: Job | null = null;
+  searchTerm = signal('');
+  selectedStatus = signal('All');
+
+  filteredJobs = computed(() => {
+    const search = this.searchTerm().toLowerCase();
+    const status = this.selectedStatus();
+
+    return this.jobs().filter((job) => {
+      const matchesSearch =
+        job.title.toLowerCase().includes(search) || job.company.toLowerCase().includes(search);
+
+      const matchesStatus = status === 'All' || job.status === status;
+
+      return matchesSearch && matchesStatus;
+    });
+  });
 
   ngOnInit(): void {
     this.jobService.getJobs().subscribe();

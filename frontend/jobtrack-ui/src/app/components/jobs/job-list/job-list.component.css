@@ -97,3 +97,30 @@ h2 {
 .empty-state p {
   margin: 0;
 }
+
+.filter-bar {
+  display: flex;
+  gap: 24px;
+  margin: 20px 0;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-group label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.filter-group input,
+.filter-group select {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  min-width: 220px;
+}
