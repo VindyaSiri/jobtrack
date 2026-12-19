@@ -41,6 +41,10 @@ export class JobListComponent implements OnInit {
   }
 
   deleteJob(jobId: string) {
+    const deleteConfirmation = window.confirm('Are you sure want to delete this job? ');
+    if (!deleteConfirmation) {
+      return;
+    }
     this.jobService.deleteJob(jobId).subscribe({
       next: () => {
         console.log('Job deleted successfully');
