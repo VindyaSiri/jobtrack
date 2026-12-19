@@ -18,6 +18,7 @@ export class JobListComponent implements OnInit {
   searchTerm = signal('');
   selectedStatus = signal('All');
 
+  // Filter jobs
   filteredJobs = computed(() => {
     const search = this.searchTerm().toLowerCase();
     const status = this.selectedStatus();
@@ -32,19 +33,31 @@ export class JobListComponent implements OnInit {
     });
   });
 
+  // Sort jobs
+  sortedJobs = computed(() => {
+    return [...this.filteredJobs()].sort(
+      (a, b) => new Date(b.dateApplied).getTime() - new Date(a.dateApplied).getTime(),
+    );
+  });
+
   ngOnInit(): void {
     this.jobService.getJobs().subscribe();
   }
 
+  // Edit job
   editJob(job: Job) {
     this.jobService.selectedJob.set(job);
   }
 
+  // Delete jobs
   deleteJob(jobId: string) {
     const deleteConfirmation = window.confirm('Are you sure want to delete this job? ');
+
+    // Exit deleting on 'Cancel'
     if (!deleteConfirmation) {
       return;
     }
+    // Continue deleting process
     this.jobService.deleteJob(jobId).subscribe({
       next: () => {
         console.log('Job deleted successfully');

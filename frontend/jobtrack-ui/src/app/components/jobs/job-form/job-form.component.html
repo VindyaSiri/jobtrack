@@ -1,12 +1,12 @@
 <div class="form-card">
+  <!-- Dynamic form title for Edit/ Add -->
   <h2>{{ selectedJob() ? 'Edit Job' : 'Add Job' }}</h2>
-
   @if (errorMessage()) {
     <div class="error-message">
       {{ errorMessage() }}
     </div>
   }
-
+  <!-- Form fields -->
   <form #jobForm="ngForm" (ngSubmit)="saveJob()">
     <div class="form-fields">
       <label>
@@ -16,7 +16,6 @@
       @if (title.invalid && title.touched) {
         <div class="validation-error">Job Title is required.</div>
       }
-
       <label>
         Company:
         <input [(ngModel)]="job().company" name="company" required #company="ngModel" />
@@ -24,10 +23,8 @@
       @if (company.invalid && company.touched) {
         <div class="validation-error">Company name is required.</div>
       }
-
       <label>
         Status:
-        <!-- <input [(ngModel)]="job().status" name="status" required #status="ngModel"/> -->
         <select [(ngModel)]="job().status" name="status" required #status="ngModel">
           <option value="">Select status</option>
           <option value="Applied">Applied</option>
@@ -39,29 +36,27 @@
       @if (status.invalid && status.touched) {
         <div class="validation-error">Status is required.</div>
       }
-
       <label>
         Date Applied:
         <input type="date" [(ngModel)]="job().dateApplied" name="dateApplied" />
       </label>
-
       <label>
         Notes:
         <textarea [(ngModel)]="job().notes" name="notes"></textarea>
       </label>
-
       <label>
         CV Link:
         <input [(ngModel)]="job().cvLink" name="cvLink" />
       </label>
-
       <label>
         Job Ad Link:
         <input [(ngModel)]="job().jobAdLink" name="jobAdLink" />
       </label>
     </div>
+    <!-- Action buttons -->
     <div class="form-actions">
       <button type="submit" [disabled]="jobForm.invalid || isSaving()">
+        <!-- Dynamic btn names -->
         @if (isSaving()) {
           Saving...
         } @else {

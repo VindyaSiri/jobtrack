@@ -1,9 +1,9 @@
 <div class="list-card">
   <h2>Job Applications</h2>
+  <!-- Filter/ Search section -->
   <div class="filter-bar">
     <div class="filter-group">
       <label for="search">Search</label>
-
       <input
         id="search"
         type="text"
@@ -12,10 +12,8 @@
         (ngModelChange)="searchTerm.set($event)"
       />
     </div>
-
     <div class="filter-group">
       <label for="status">Status</label>
-
       <select id="status" [ngModel]="selectedStatus()" (ngModelChange)="selectedStatus.set($event)">
         <option value="All">All</option>
         <option value="Applied">Applied</option>
@@ -26,12 +24,21 @@
       </select>
     </div>
   </div>
+  <!-- Handling 0 jobs -->
   @if (jobs().length === 0) {
     <div class="empty-state">
       <h3>No job applications yet</h3>
       <p>Start tracking your applications by adding your first job.</p>
     </div>
+  }
+  <!-- Handling 0 filtered jobs -->
+  @else if (sortedJobs().length === 0) {
+    <div class="empty-state">
+      <h3>No matching applications found</h3>
+      <p>Try changing your search or filter.</p>
+    </div>
   } @else {
+    <!-- Job table -->
     <table>
       <thead>
         <tr>
@@ -42,35 +49,38 @@
           <th>Notes</th>
           <th>CV Link</th>
           <th>Job Ad Link</th>
+          <th>Actions</th>
         </tr>
       </thead>
-
       <tbody>
-        <tr *ngFor="let job of filteredJobs()">
-          <td>{{ job.title }}</td>
-          <td>{{ job.company }}</td>
-          <td>
-            <span
-              class="status-badge"
-              [class.applied]="job.status === 'Applied'"
-              [class.interviewing]="job.status === 'Interviewing'"
-              [class.rejected]="job.status === 'Rejected'"
-              [class.expired]="job.status === 'Expired'"
-            >
-              {{ job.status }}
-            </span>
-          </td>
-          <td>{{ job.dateApplied }}</td>
-          <td>{{ job.notes }}</td>
-          <td>{{ job.cvLink }}</td>
-          <td>{{ job.jobAdLink }}</td>
-          <td>
-            <div class="actions">
-              <button class="edit-button" (click)="editJob(job)">Edit</button>
-              <button class="delete-button" (click)="deleteJob(job.id)">Delete</button>
-            </div>
-          </td>
-        </tr>
+        @for (job of sortedJobs(); track job.id) {
+          <tr>
+            <td>{{ job.title }}</td>
+            <td>{{ job.company }}</td>
+            <td>
+              <span
+                class="status-badge"
+                [class.applied]="job.status === 'Applied'"
+                [class.interviewing]="job.status === 'Interviewing'"
+                [class.rejected]="job.status === 'Rejected'"
+                [class.expired]="job.status === 'Expired'"
+              >
+                {{ job.status }}
+              </span>
+            </td>
+            <td>{{ job.dateApplied }}</td>
+            <td>{{ job.notes }}</td>
+            <td>{{ job.cvLink }}</td>
+            <td>{{ job.jobAdLink }}</td>
+            <!-- Action btns -->
+            <td>
+              <div class="actions">
+                <button class="edit-button" (click)="editJob(job)">Edit</button>
+                <button class="delete-button" (click)="deleteJob(job.id)">Delete</button>
+              </div>
+            </td>
+          </tr>
+        }
       </tbody>
     </table>
   }
